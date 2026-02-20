@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sweet Crumbs Bakery</title>
+
+  <!-- Font Awesome for cart icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff8f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      color: #b35c44;
+    }
+
+    /* CART ICON */
+    .cart-icon {
+      position: relative;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ff6b6b;
+      color: white;
+      font-size: 12px;
+      padding: 3px 7px;
+      border-radius: 50%;
+    }
+
+    /* CART DROPDOWN */
+    .cart-dropdown {
+      position: absolute;
+      right: 20px;
+      top: 70px;
+      background: white;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      padding: 15px;
+      display: none;
+    }
+
+    .products {
+      display: flex;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .product {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      width: 180px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    button {
+      background-color: #ff9a76;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+
+    button:hover {
+      background-color: #e87b56;
+    }
+
+    ul {
+      padding-left: 18px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+   
+
+    <div class="cart-icon" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </header>
+
+  <div class="cart-dropdown" id="cart-dropdown">
+    <h3>Your Cart</h3>
+    <ul id="cart-items"></ul>
+    <h4 id="total">Total: $0</h4>
+  </div>
+
+  <h2>Our Treats</h2>
+
+  <div class="products">
+    <div class="product">
+      <h3>Chocolate Cupcake</h3>
+      <p>$3</p>
+      <button onclick="addToCart('Chocolate Cupcake', 3)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Blueberry Muffin</h3>
+      <p>$4</p>
+      <button onclick="addToCart('Blueberry Muffin', 4)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <h3>Strawberry Cake Slice</h3>
+      <p>$6</p>
+      <button onclick="addToCart('Strawberry Cake Slice', 6)">Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById("cart-items");
+      const totalDisplay = document.getElementById("total");
+      const cartCount = document.getElementById("cart-count");
+
+      cartList.innerHTML = "";
+      let total = 0;
+      let itemCount = 0;
+
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} x${item.quantity} - $${item.price * item.quantity}`;
+        cartList.appendChild(li);
+
+        total += item.price * item.quantity;
+        itemCount += item.quantity;
+      });
+
+      totalDisplay.textContent = `Total: $${total}`;
+      cartCount.textContent = itemCount;
+    }
+
+    function toggleCart() {
+      const dropdown = document.getElementById("cart-dropdown");
+      dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+    }
+  </script>
+
+</body>
+</html>
